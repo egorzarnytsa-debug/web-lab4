@@ -1,17 +1,14 @@
-import { Api, CommentDTO, PostDTO } from "./Api";
+import { Api, CommentDTO, PostDTO } from './Api';
 
 const api = new Api();
 
-/**
- * Необходимо реализовать функцию для получения первых 5 постов с нечётными id
- */
-export async function getOddPosts(): Promise<PostDTO[]> {
+// Без ограничения возвращаем все совпадения. Для первых пяти передайте 5.
+export async function getOddPosts(limit?: number): Promise<PostDTO[]> {
+    const posts = await api.getPosts();
+    return posts.filter(post => post.id % 2 !== 0).slice(0, limit);
+}
 
-};
-
-/**
- * Необходимо реализовать функцию для получения первых 5 комментариев с чётными id
- */
-export async function getEvenComments(): Promise<CommentDTO[]> {
-
+export async function getEvenComments(limit?: number): Promise<CommentDTO[]> {
+    const comments = await api.getComments();
+    return comments.filter(comment => comment.id % 2 === 0).slice(0, limit);
 }
